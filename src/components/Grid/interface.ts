@@ -9,9 +9,15 @@ export interface GridItem {
   onClick?: () => void;
 }
 
+export interface GridAction {
+  label: string;
+  href: string;
+}
+
 export interface GridSectionProps {
   title?: string;
   subtitle?: string;
+  action?: GridAction;
   items: GridItem[];
   variant?: 'services' | 'about' | 'clients';
   className?: string;

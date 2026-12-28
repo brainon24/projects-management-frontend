@@ -85,7 +85,10 @@ export const HowWeDoItTimeline = () => {
   }, []);
 
   return (
-    <div style={{ width: "100%", height: "auto" }}>
+    <div
+      className={styles.timelineRoot}
+      style={{ width: "100%", height: "auto" }}
+    >
         <Chrono
           mode={mode as TimelineMode}
           // mode='VERTICAL'
@@ -99,6 +102,7 @@ export const HowWeDoItTimeline = () => {
           cardHeight={10}
           onItemSelected={() => {}}
           disableAutoScrollOnClick
+          scrollable={false}
           hideControls
           activeItemIndex={999}
           disableClickOnCircle

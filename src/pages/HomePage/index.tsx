@@ -1,5 +1,5 @@
 import { Button } from '../../components/Button';
-import { Header } from '../../components/Header'
+import { BLOG_URL, Header } from '../../components/Header'
 import { WhatsAppButton } from '../../components/WhatsAppButton';
 import { ImageSlider, SlideImage } from '../../components/ImageSlider';
 import { Footer } from '../../components/Footer';
@@ -10,18 +10,18 @@ import { HowWeDoItTimeline } from '../../components/HowWeDoItTimeline';
 
 import desktopBanner1 from '../../assets/banners/desktop-banner-1.jpg'
 import desktopBanner2 from '../../assets/banners/desktop-banner-2.jpg'
+import desktopBanner3 from '../../assets/banners/desktop-banner-3.jpg'
 import mobileBanner1 from '../../assets/banners/mobile-banner-1.jpg'
 import mobileBanner2 from '../../assets/banners/mobile-banner-2.jpg'
+import mobileBanner3 from '../../assets/banners/mobile-banner-3.jpg'
 import { HomeServices } from '../../components/HomeServices';
 
-import frixo from '../../assets/logos/clients/Frixo.png'
-import laQuerencia from '../../assets/logos/clients/La-querencia.png'
-import fonos from '../../assets/logos/clients/Logo FONOS-01.png'
-import garden from '../../assets/logos/clients/garden.png'
-import lastices from '../../assets/logos/clients/lastices.png'
-import olivos from '../../assets/logos/clients/olivos.png'
-import pallay from '../../assets/logos/clients/pallay.png'
-import tipika from '../../assets/logos/clients/tipika.png'
+import hilo from '../../assets/logos/allies/hilo.jpg'
+import kbx from '../../assets/logos/allies/kbx.png'
+import mb from '../../assets/logos/allies/mb.jpg'
+import pe from '../../assets/logos/allies/pe.jpg'
+import natalia from '../../assets/logos/allies/natalia.jpeg'
+
 import { diagnosticFormLink } from '../../data/services';
 import { useAnchorNavigation } from '../../hooks/useAnchorNavigation';
 
@@ -34,26 +34,36 @@ export const HomePage = () => {
   const desktopBanners: SlideImage[] = [
     {
       src: desktopBanner1,
-      alt: "Banner Desktop 1",
+      alt: "Desktop Banner 1",
       backgroundColor: '#e2f7f6'
     },
     {
       src: desktopBanner2,
-      alt: "Banner Desktop 2", 
+      alt: "Desktop Banner 2", 
       backgroundColor: '#d3d2d2'
+    },
+    {
+      src: desktopBanner3,
+      alt: "Desktop Banner 3", 
+      backgroundColor: '#fff3da'
     },
   ];
 
   const mobileBanners: SlideImage[] = [
     {
       src: mobileBanner1,
-      alt: "Banner Mobile 1",
+      alt: "Mobile Banner 1",
       backgroundColor: '#e2f7f6'
     },
     {
       src: mobileBanner2,
-      alt: "Banner Mobile 2",
+      alt: "Mobile Banner 2",
       backgroundColor: '#d3d2d2'
+    },
+    {
+      src: mobileBanner3,
+      alt: "Mobile Banner 3",
+      backgroundColor: '#fff3da'
     },
   ];  
 
@@ -75,8 +85,8 @@ export const HomePage = () => {
           className={styles.mobileBanners}
         />
 
-        <h2 className={styles.connectionsSubtitle}>Conexiones que le dan valor a tu negocio</h2>
-        <p className={styles.connectionText}>Plataforma de estrategia y ejecución en marketing para MiPymes: diagnósticos, aliados certificados y campañas que convierten visibilidad en ventas.</p>
+        <h2 className={styles.connectionsSubtitle}>Tu equipo de comunicación estratégica para hacer visible tu negocio y consolidarlo como marca.</h2>
+        <p className={styles.connectionText}>Integramos análisis, creatividad y acompañamiento personalizado, en una sola plataforma, para impulsar la confianza, preferencia y rentabilidad de tu empresa.</p>
         <div className={styles.connectionButtonsContainer}>
           <Button 
             onClick={() => window.open(diagnosticFormLink, '_blank')}
@@ -139,7 +149,10 @@ export const HomePage = () => {
         <div className={styles.container}>
           <h2 
             className={styles.sectionHead}
-          >¿Que necesitas para darle valor a tu negocio?</h2>
+          >Así activamos y visibilizamos la estrategia de comunicación de tu negocio.</h2>
+          <p className={styles.servicesDescription}>
+            Olvídate de esfuerzos aislados. Articulamos branding (Identidad), producción y pauta digital bajo una misma hoja de ruta para que tu negocio destaque, genere confianza y venda mejor.
+          </p>
           <HomeServices />
         </div>
       </div>
@@ -160,55 +173,44 @@ export const HomePage = () => {
       </div>
 
       <Grid
-        title="Experiencias"
-        subtitle="Empresas que han confiado en nosotros para darle valor a sus negocios"
+        title="Tu plan de acción ejecutado por un equipo de especialistas."
+        subtitle="Articulamos el talento de empresas aliadas que comparten nuestro compromiso con tu negocio, asegurando que la estrategia cobre vida con cercanía, excelencia y resultados medibles."
         items={[
           {
-            id: "frixo",
-            title: "Frixo",
-            image: frixo
+            id: "Hilo",
+            title: "Hilo",
+            image: hilo
           },
           {
-            id: "la-querencia",
-            title: "La Querencia",
-            image: laQuerencia
+            id: "Kubbox",
+            title: "Kubbox",
+            image: kbx
           },
           {
-            id: "fonos",
-            title: "FONOS",
-            image: fonos
+            id: "Marlon-BC",
+            title: "Marlon BC",
+            image: mb
           },
           {
-            id: "garden",
-            title: "Garden Freesia",
-            image: garden
+            id: "Proyectos-Especiales",
+            title: "Proyectos Especiales",
+            image: pe
           },
           {
-            id: "plastices",
-            title: "Plastices",
-            image: lastices
+            id: "Natalia",
+            title: "Natalia Artuz",
+            image: natalia
           },
-          {
-            id: "olivos",
-            title: "Los Olivos",
-            image: olivos
-          },
-          {
-            id: "pallay",
-            title: "Pallay",
-            image: pallay
-          },
-          {
-            id: "tipika",
-            title: "Atipika",
-            image: tipika
-          }
         ]}
         variant="clients"
         backgroundColor="#f8f9fa"
         style={{
           padding: '80px 0',
           margin: 0
+        }}
+        action={{
+          label: "Visitar el blog",
+          href: BLOG_URL
         }}
       />
 

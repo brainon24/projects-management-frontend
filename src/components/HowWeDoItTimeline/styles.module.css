@@ -54,3 +54,21 @@
 .description {
     color: #2E2E2E;
 }
+
+/* Neutralizar overflow y overscroll internos de react-chrono */
+.timelineRoot {
+    width: 100%;
+    height: auto;
+    touch-action: pan-y;
+}
+
+.timelineRoot :global(.timeline-main-wrapper) {
+    overflow-y: visible !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    overscroll-behavior: auto !important;
+}
+
+.timelineRoot :global(.chrono-timeline) {
+    height: auto !important;
+}

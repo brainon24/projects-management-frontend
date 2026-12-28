@@ -12,6 +12,7 @@ export const Grid = ({
   itemClassName = '',
   backgroundColor,
   style,
+  action,
   columns
 }: GridSectionProps) => {
   const [loadingImages, setLoadingImages] = useState<Record<string, boolean>>({});
@@ -51,6 +52,16 @@ export const Grid = ({
       <div className={styles.container}>
         {title && <h1 className={styles.sectionTitle}>{title}</h1>}
         {subtitle && <p className={styles.sectionSubtitle}>{subtitle}</p>}
+        {action && (
+          <a
+            href={action.href}
+            className={styles.sectionAction}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {action.label}
+          </a>
+        )}
         
         <div className={getGridClassName()} style={gridStyle}>
           {items.map((item) => (
